@@ -1,0 +1,127 @@
+@model PurchaseOrderIndexViewModel
+@{
+    ViewData["Title"] = "ﬁ«∆„… √Ê«„— «·‘—«¡";
+}
+
+<div class="row my-3 d-flex justify-content-between align-items-center flex-wrap">
+    <div class="col-md-6">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 py-2 flex-nowrap">
+                <li class="breadcrumb-item"><a href="#">≈œ«—… √Ê«„— «·‘—«¡</a></li>
+                <li class="breadcrumb-item active">ﬁ«∆„… √Ê«„— «·‘—«¡</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="col-md-6 d-flex align-items-center gap-2 flex-wrap justify-content-end">
+        <div class="records-count-box bg-opacity-10 rounded border-opacity-25 h-auto px-2 py-1">
+            <span>⁄œœ «·”Ã·« :</span>
+            <span>@Model.TotalCount</span>
+        </div>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success">@successMessage</div>
+}
+
+<div class="card">
+    <div class="card-header border-bottom card-tabs d-flex flex-wrap align-items-center justify-content-between">
+        <h4 class="ico-header-title my-1 ms-lg-1 ms-md-1">
+            <i class="fa-solid fa-cart-shopping me-2 text-ico"></i> ﬁ«∆„… √Ê«„— «·‘—«¡
+        </h4>
+
+        <div class="d-flex align-items-center gap-2">
+            <a asp-area="Admin" asp-controller="PurchaseOrder" asp-action="AddEdit" class="btn btn-outline-success btn-sm">
+                <i class="fa fa-plus me-1"></i> ≈÷«›… √„— ‘—«¡
+            </a>
+            <button type="button" class="btn btn-success btn-sm" onclick="window.print()">
+                <i class="fa fa-print me-1"></i> ÿ»«⁄…
+            </button>
+        </div>
+    </div>
+
+    <div class="rounded shadow-sm p-3">
+        <form method="get" class="filterImg rounded p-2" asp-area="Admin" asp-controller="PurchaseOrder" asp-action="Index">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-4">
+                    <label class="fw-medium mb-2">«”„ «·„Ê—œ</label>
+                    <select asp-for="SelectedSupplier" asp-items="Model.Suppliers" class="form-control"></select>
+                </div>
+                <div class="col-md-3">
+                    <label class="fw-medium mb-2">„‰  «—ÌŒ</label>
+                    <input asp-for="FromDate" type="date" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label class="fw-medium mb-2">≈·Ï  «—ÌŒ</label>
+                    <input asp-for="ToDate" type="date" class="form-control" />
+                </div>
+                <div class="col-md-2 d-flex gap-2">
+                    <a asp-area="Admin" asp-controller="PurchaseOrder" asp-action="Index" class="btn btn-secondary btn-sm w-100">„”Õ</a>
+                    <button type="submit" class="btn btn-success btn-sm w-100">»ÕÀ</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-12">
+        <div class="card">
+            <div class="rounded shadow-sm p-3" id="purchaseOrderTableContainer">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover table-striped align-middle">
+                        <thead>
+                            <tr>
+                                <th>—ﬁ„ √„— «·‘—«¡</th>
+                                <th>«”„ «·„Ê—œ</th>
+                                <th>«· «—ÌŒ</th>
+                                <th>„·«ÕŸ« </th>
+                                <th style="min-width: 120px;">√œÊ«  «· Õﬂ„</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Items.Any())
+                            {
+                                foreach (var item in Model.Items)
+                                {
+                                    <tr>
+                                        <td>@item.Id</td>
+                                        <td>@item.SupplierName</td>
+                                        <td>@item.Date.ToString("yyyy-MM-dd")</td>
+                                        <td>@item.Notes</td>
+                                        <td class="text-nowrap">
+                                            <button type="button" class="btn-control btn-icon btn-sm rounded-circle" title="ÿ»«⁄…">
+                                                <i class="fa fa-print"></i>
+                                            </button>
+                                            <a asp-area="Admin" asp-controller="PurchaseOrder" asp-action="AddEdit" class="btn-control btn-icon btn-sm rounded-circle" title=" ⁄œÌ·">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                            </a>
+                                            <button type="button" class="btn-control btn-icon btn-sm rounded-circle" title="Õ–›" onclick="return confirm('Â· √‰  „ √ﬂœ „‰ «·Õ–›ø')">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center py-4">·«  ÊÃœ ‰ «∆Ã „ÿ«»ﬁ….</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <nav class="d-flex justify-content-center align-items-center flex-wrap mt-3" aria-label="pagination">
+                    <ul class="pagination my-1">
+                        <li class="page-item disabled"><span class="page-link">«·”«»ﬁ</span></li>
+                        <li class="page-item active"><span class="page-link">1</span></li>
+                        <li class="page-item disabled"><span class="page-link">«· «·Ì</span></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>

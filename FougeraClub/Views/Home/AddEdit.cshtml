@@ -1,0 +1,92 @@
+@model SalaryEditViewModel
+@{
+    var isEdit = Model.Id.HasValue;
+    ViewData["Title"] = isEdit ? " ⁄œÌ· ”Ã· —« »" : "≈÷«›… ”Ã· —« »";
+}
+
+<div class="row my-3 d-flex justify-content-between align-items-center flex-wrap">
+    <div class="col-md-6 mb-2">
+        <h4 class="ico-header-title my-1">
+            <span class="fa fa-book me-2 text-ico"></span>
+            @(isEdit ? " ⁄œÌ· »Ì«‰«  «·—« »" : "≈÷«›… »Ì«‰«  —« »")
+        </h4>
+    </div>
+    <div class="col-md-6 mb-2">
+        <nav class="d-flex align-items-center justify-content-end" aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 py-2 flex-nowrap">
+                <li class="breadcrumb-item"><a asp-action="Index">ﬁ«∆„… «·—Ê« »</a></li>
+                <li class="breadcrumb-item active">@ViewData["Title"]</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="card all-borders p-3">
+    <form asp-action="AddEdit" method="post">
+        @Html.AntiForgeryToken()
+        <input asp-for="Id" type="hidden" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+        <div class="row g-2">
+            <div class="col-md-12">
+                <label asp-for="EmployeeId" class="form-label"></label>
+                <select asp-for="EmployeeId" asp-items="Model.Employees" class="form-select"></select>
+                <span asp-validation-for="EmployeeId" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Year" class="form-label"></label>
+                <input asp-for="Year" class="form-control" />
+                <span asp-validation-for="Year" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Month" class="form-label"></label>
+                <select asp-for="Month" asp-items="Model.Months" class="form-select"></select>
+                <span asp-validation-for="Month" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Allowances" class="form-label"></label>
+                <input asp-for="Allowances" class="form-control" />
+                <span asp-validation-for="Allowances" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Deductions" class="form-label"></label>
+                <input asp-for="Deductions" class="form-control" />
+                <span asp-validation-for="Deductions" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="AbsentDays" class="form-label"></label>
+                <input asp-for="AbsentDays" class="form-control" />
+                <span asp-validation-for="AbsentDays" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="SickLeaveDays" class="form-label"></label>
+                <input asp-for="SickLeaveDays" class="form-control" />
+                <span asp-validation-for="SickLeaveDays" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="AnnualLeaveDays" class="form-label"></label>
+                <input asp-for="AnnualLeaveDays" class="form-control" />
+                <span asp-validation-for="AnnualLeaveDays" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Bonuses" class="form-label"></label>
+                <input asp-for="Bonuses" class="form-control" />
+                <span asp-validation-for="Bonuses" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 mt-3 d-flex justify-content-end gap-2">
+                <a asp-action="Index" class="btn btn-secondary btn-sm px-3">—ÃÊ⁄</a>
+                <button type="submit" class="btn btn-success btn-sm px-3">Õ›Ÿ</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,132 @@
+@model SalaryIndexViewModel
+@{
+    ViewData["Title"] = "≈œ«—… «·—Ê« »";
+}
+
+<div class="row my-3 d-flex justify-content-between align-items-center flex-wrap">
+    <div class="col-md-6">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 py-2 flex-nowrap">
+                <li class="breadcrumb-item"><a href="#">≈œ«—… «·—Ê« »</a></li>
+                <li class="breadcrumb-item active">«·—Ê« » «·‘Â—Ì…</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="col-md-6 d-flex align-items-center gap-2 flex-wrap justify-content-end">
+        <div class="records-count-box bg-opacity-10 rounded border-opacity-25 h-auto px-2 py-1">
+            <span>⁄œœ «·”Ã·« :</span>
+            <span>@Model.RecordsCount</span>
+        </div>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success">@successMessage</div>
+}
+
+<div class="card">
+    <div class="card-header border-bottom card-tabs d-flex flex-wrap align-items-center justify-content-between">
+        <h4 class="ico-header-title my-1">
+            <i class="ri-calendar-schedule-fill me-2 text-ico"></i> ﬂ‘› «·—Ê« »
+        </h4>
+        <a asp-action="AddEdit" class="btn btn-outline-success btn-sm">
+            <i class="fa fa-plus me-1"></i> ≈÷«›… ”Ã·
+        </a>
+    </div>
+
+    <div class="rounded shadow-sm p-3">
+        <form method="get" class="filterImg rounded p-2">
+            <div class="row g-2">
+                <div class="col-md-4">
+                    <label class="fw-medium mb-2">«·”‰…</label>
+                    <select asp-for="SelectedYear" asp-items="Model.Years" class="form-control"></select>
+                </div>
+                <div class="col-md-4">
+                    <label class="fw-medium mb-2">«·‘Â—</label>
+                    <select asp-for="SelectedMonth" asp-items="Model.Months" class="form-control"></select>
+                </div>
+                <div class="col-md-4">
+                    <label class="fw-medium mb-2">«·„ÊŸ›</label>
+                    <select asp-for="SelectedEmployeeId" asp-items="Model.Employees" class="form-control"></select>
+                </div>
+                <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+                    <a asp-action="Index" class="btn btn-secondary btn-sm">„”Õ «·›·« —</a>
+                    <button type="submit" class="btn btn-success btn-sm">»ÕÀ</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-12">
+        <div class="card">
+            <div class="rounded shadow-sm p-3">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover table-striped align-middle">
+                        <thead>
+                            <tr>
+                                <th>«·„ÊŸ›</th>
+                                <th>«·„”„Ï «·ÊŸÌ›Ì</th>
+                                <th>«·‘Â—/«·”‰…</th>
+                                <th>«·—« » «·√”«”Ì</th>
+                                <th>«·»œ·« </th>
+                                <th>≈Ã„«·Ì «·—« »</th>
+                                <th>√Ì«„ «·⁄„·</th>
+                                <th>√Ì«„ «·€Ì«»</th>
+                                <th>≈Ã«“… „—÷Ì…</th>
+                                <th>≈Ã«“… ”‰ÊÌ…</th>
+                                <th>«·Œ’Ê„« </th>
+                                <th>«·ÕÊ«›“</th>
+                                <th>’«›Ì «·—« »</th>
+                                <th>«·√œÊ« </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Records.Any())
+                            {
+                                foreach (var item in Model.Records)
+                                {
+                                    <tr>
+                                        <td>@item.EmployeeName</td>
+                                        <td>@item.JobTitle</td>
+                                        <td>@item.MonthName / @item.Year</td>
+                                        <td>@item.BasicSalary.ToString("N2")</td>
+                                        <td>@item.Allowances.ToString("N2")</td>
+                                        <td>@item.TotalSalary.ToString("N2")</td>
+                                        <td>@item.WorkDays</td>
+                                        <td>@item.AbsentDays</td>
+                                        <td>@item.SickLeaveDays</td>
+                                        <td>@item.AnnualLeaveDays</td>
+                                        <td>@item.TotalDeductions.ToString("N2")</td>
+                                        <td>@item.Bonuses.ToString("N2")</td>
+                                        <td>@item.NetSalary.ToString("N2")</td>
+                                        <td class="text-nowrap">
+                                            <a asp-action="AddEdit" asp-route-id="@item.Id" class="btn-control btn-icon btn-sm rounded-circle" title=" ⁄œÌ·">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                            </a>
+                                            <form asp-action="Delete" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <button type="submit" class="btn-control btn-icon btn-sm rounded-circle" title="Õ–›" onclick="return confirm('Â· √‰  „ √ﬂœ „‰ Õ–› «·”Ã·ø');">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="14" class="text-center py-4">·«  ÊÃœ »Ì«‰«  „ÿ«»ﬁ… ··»ÕÀ.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
